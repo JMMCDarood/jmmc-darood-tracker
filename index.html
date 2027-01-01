@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#103f32">
+  <title>JMMC Community Darood Sharif Tracker</title>
+  <style>
+    :root{--green:#103f32;--green2:#174f3f;--gold:#c5a45a;--cream:#f5f1e7;--ink:#173b31;--muted:#68776f;--card:#fffefa}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+    .hero{background:var(--green);color:#fff;padding:24px 18px 42px;text-align:center;border-bottom:7px solid var(--gold)}
+    .logo-wrap{max-width:340px;margin:0 auto 22px;background:#fff;border-radius:8px;padding:8px 12px}
+    .logo-wrap img{display:block;width:100%;height:auto;max-height:105px;object-fit:contain}
+    .fallback{display:none;color:var(--green);font:700 18px Arial,sans-serif;letter-spacing:1px;padding:22px 4px}
+    .eyebrow{font:700 12px Arial,sans-serif;letter-spacing:3px;color:#e9d9ad;margin:0 0 10px}
+    h1{font-size:clamp(32px,7vw,52px);line-height:1.08;margin:0 auto 14px;max-width:760px}
+    .intro{font:18px/1.5 Arial,sans-serif;color:#eee7d8;margin:0 auto;max-width:620px}
+    main{max-width:760px;margin:-1px auto 0;padding:26px 16px 52px}
+    .panel{background:var(--card);border:1px solid #e2d9c6;border-radius:24px;padding:25px 22px;margin:0 0 20px;box-shadow:0 8px 24px #243c3010}
+    .section-label{font:700 12px Arial,sans-serif;letter-spacing:2.5px;color:var(--muted);text-align:center;margin:0 0 20px}
+    .total{font:700 clamp(42px,10vw,64px) Arial,sans-serif;letter-spacing:-2px;text-align:center;color:var(--green);font-variant-numeric:tabular-nums}
+    .goal{text-align:center;color:var(--muted);font:16px Arial,sans-serif;margin:7px 0 24px}
+    .bar{height:13px;border-radius:30px;background:#e9e3d6;overflow:hidden}
+    .fill{height:100%;width:0;background:linear-gradient(90deg,var(--green2),#4c8a68);border-radius:30px;transition:width .4s}
+    .stats{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:var(--muted);font:13px Arial,sans-serif}
+    h2{text-align:center;font-size:clamp(27px,6vw,36px);margin:0 0 12px}
+    .arabic{text-align:center;font-size:30px;line-height:1.8;margin:0 0 16px;color:var(--green)}
+    .hint{text-align:center;color:var(--muted);font:14px/1.5 Arial,sans-serif;margin:0 0 22px}
+    label{display:block;font:700 14px Arial,sans-serif;margin:0 0 8px}
+    input{width:100%;font:18px Arial,sans-serif;padding:15px;border:1px solid #d8d2c5;border-radius:12px;background:#fff;color:#173b31}
+    input:focus{outline:3px solid #c5a45a55;border-color:var(--gold)}
+    button{width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;font:700 16px Arial,sans-serif;padding:16px;margin-top:14px;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}
+    .message{min-height:22px;text-align:center;font:14px/1.5 Arial,sans-serif;color:var(--muted);margin:12px 0 0}
+    .deadline{text-align:center;font:14px Arial,sans-serif;color:var(--muted);margin:16px 0 0}
+    .foot{text-align:center;font:12px/1.6 Arial,sans-serif;color:var(--muted);padding:4px 16px 30px}
+    .foot strong{color:var(--green)}
+    @media(min-width:600px){.panel{padding:32px}.hero{padding-top:32px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="logo-wrap">
+      <img src="./jmmc-logo-banner.jpg" alt="Jamia Masjid Madina Colne official logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="fallback">JMMC<br><small>JAMIA MASJID MADINA COLNE</small></div>
+    </div>
+    <p class="eyebrow">JAMIA MASJID MADINA COLNE</p>
+    <h1>Community Darood Sharif</h1>
+    <p class="intro">One community, one collective goal.<br>Let’s reach one million Darood together.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-live="polite">
+      <p class="section-label">OUR COMMUNITY TOTAL</p>
+      <div class="total" id="total">—</div>
+      <p class="goal">of 1,000,000 Darood Sharif</p>
+      <div class="bar" role="progressbar" aria-label="Progress towards one million Darood" aria-valuemin="0" aria-valuemax="1000000" aria-valuenow="0" id="progress"><div class="fill" id="fill"></div></div>
+      <div class="stats"><span id="percent">Loading progress…</span><span id="remaining">1,000,000 remaining</span></div>
+      <p class="deadline">Community target: <strong>31 January 2027</strong></p>
+    </section>
+
+    <section class="panel">
+      <h2>Add your Darood Sharif</h2>
+      <p class="arabic" lang="ar" dir="rtl">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ</p>
+      <p class="hint">Enter the number of Darood you have recited. Submissions are anonymous.</p>
+      <form id="submit-form">
+        <label for="amount">Number of Darood recited</label>
+        <input id="amount" name="amount" type="number" inputmode="numeric" min="1" max="1000000" step="1" placeholder="e.g. 100" required>
+        <button id="submit" type="submit">Add to community total</button>
+      </form>
+      <p class="message" id="message" role="status"></p>
+    </section>
+  </main>
+  <footer class="foot"><strong>Jamia Masjid Madina Colne</strong><br>May Allah accept everyone’s Darood and grant blessings upon our beloved Prophet Muhammad ﷺ.</footer>
+
+<script>
+  // Supabase project settings. The publishable key is designed for use in public websites.
+  const SUPABASE_URL = "https://mptumyjlsnxhvumuifge.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gnBuEPq3lGtyiOEl94MhUw_n_Ytc2r1";
+  const TABLE = "darood_submissions";
+  const GOAL = 1000000;
+  const headers = {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"};
+
+  const totalEl=document.getElementById("total"), fillEl=document.getElementById("fill");
+  const percentEl=document.getElementById("percent"), remainingEl=document.getElementById("remaining");
+  const progressEl=document.getElementById("progress"), messageEl=document.getElementById("message");
+  const form=document.getElementById("submit-form"), amountInput=document.getElementById("amount"), submitBtn=document.getElementById("submit");
+
+  function fmt(n){return Math.floor(n).toLocaleString("en-GB")}
+  function showTotal(total){
+    const safe=Math.max(0,Number(total)||0), pct=Math.min(100,safe/GOAL*100), left=Math.max(0,GOAL-safe);
+    totalEl.textContent=fmt(safe); fillEl.style.width=pct+"%";
+    percentEl.textContent=pct.toFixed(1)+"% complete"; remainingEl.textContent=fmt(left)+" remaining";
+    progressEl.setAttribute("aria-valuenow",String(Math.min(GOAL,safe)));
+  }
+  async function refreshTotal(){
+    try{
+      const r=await fetch(SUPABASE_URL+"/rest/v1/"+TABLE+"?select=amount",{headers});
+      if(!r.ok) throw new Error("Could not load the community total ("+r.status+").");
+      const rows=await r.json();
+      showTotal(rows.reduce((sum,row)=>sum+(Number(row.amount)||0),0));
+    }catch(e){totalEl.textContent="—";percentEl.textContent="Unable to load total";remainingEl.textContent="Please try again";console.error(e)}
+  }
+  form.addEventListener("submit",async e=>{
+    e.preventDefault(); const amount=Number(amountInput.value);
+    if(!Number.isSafeInteger(amount)||amount<1||amount>GOAL){messageEl.textContent="Please enter a whole number between 1 and 1,000,000.";return}
+    submitBtn.disabled=true;submitBtn.textContent="Submitting…";messageEl.textContent="";
+    try{
+      const r=await fetch(SUPABASE_URL+"/rest/v1/"+TABLE,{method:"POST",headers:{...headers,"Prefer":"return=minimal"},body:JSON.stringify({amount})});
+      if(!r.ok){const detail=await r.text();throw new Error("Submission failed ("+r.status+"). "+detail)}
+      amountInput.value="";messageEl.textContent="JazakAllah Khair. Your Darood has been added.";await refreshTotal();
+    }catch(err){messageEl.textContent="Sorry, your submission could not be added. Please try again or contact the mosque.";console.error(err)}
+    finally{submitBtn.disabled=false;submitBtn.textContent="Add to community total"}
+  });
+  refreshTotal();setInterval(refreshTotal,20000);
+</script>
+</body>
+</html>
